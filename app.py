@@ -4,25 +4,31 @@ import streamlit as st
 
 st.set_page_config(page_title="Are top hotels better?", page_icon="🏨", layout="wide")
 
-TEAL, GRAY, DARK, SOFT = "#0F6E84", "#93A4AF", "#16252E", "#5A6B76"
+# ---------- Pick colors that are readable in light or dark mode ----------
+if st.context.theme.type == "dark":
+    TEAL, GRAY, TEXT, SOFT = "#35B3CC", "#A9B7C0", "#F2F5F7", "#B4C1C9"
+    CARD, BORDER = "#1D2830", "#34434D"
+else:
+    TEAL, GRAY, TEXT, SOFT = "#0F6E84", "#93A4AF", "#16252E", "#52636E"
+    CARD, BORDER = "#FFFFFF", "#DCE4E9"
 
 COLORS = {"Random order": TEAL, "Expedia order": GRAY}
 
 # ---------- Page styling ----------
-st.markdown("""
+st.markdown(f"""
 <style>
-.block-container {max-width: 1120px; padding-top: 3.5rem; padding-bottom: 4rem;}
-h1 {font-size: 2.7rem !important; letter-spacing: -0.02em; padding-bottom: 0.2rem;}
-h2 {font-size: 1.55rem !important; padding-top: 2.2rem !important;}
-.lead {font-size: 1.2rem; line-height: 1.55; color: #3A4B56; max-width: 46rem;}
-.card {background: #fff; border: 1px solid #DCE4E9; border-radius: 12px;
-       padding: 1.4rem 1.6rem; margin-bottom: 0.8rem;}
-.card.main {background: #0F6E84; border-color: #0F6E84; color: #fff;}
-.card .label {font-size: 1rem; font-weight: 600;}
-.card .big {font-size: 3.6rem; font-weight: 700; line-height: 1.15;}
-.card .unit {font-size: 1.4rem; font-weight: 600;}
-.card .note {font-size: 1rem; line-height: 1.45; color: #5A6B76;}
-.card.main .note {color: #DDEFF3;}
+.block-container {{max-width: 1120px; padding-top: 3.5rem; padding-bottom: 4rem;}}
+h1 {{font-size: 2.7rem !important; letter-spacing: -0.02em; padding-bottom: 0.2rem;}}
+h2 {{font-size: 1.55rem !important; padding-top: 2.2rem !important;}}
+.lead {{font-size: 1.2rem; line-height: 1.55; color: {TEXT}; max-width: 46rem;}}
+.card {{background: {CARD}; border: 1px solid {BORDER}; color: {TEXT}; border-radius: 12px;
+       padding: 1.4rem 1.6rem; margin-bottom: 0.8rem;}}
+.card.main {{background: #0F6E84; border-color: #0F6E84; color: #fff;}}
+.card .label {{font-size: 1rem; font-weight: 600;}}
+.card .big {{font-size: 3.6rem; font-weight: 700; line-height: 1.15;}}
+.card .unit {{font-size: 1.4rem; font-weight: 600;}}
+.card .note {{font-size: 1rem; line-height: 1.45; color: {SOFT};}}
+.card.main .note {{color: #DDEFF3;}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -74,7 +80,7 @@ def position_chart(data, height=320):
     color_scale = alt.Scale(domain=shown, range=[COLORS[o] for o in shown])
     # shaded band marks the hotels counted as "top"
     band = alt.Chart(pd.DataFrame({"start": [0.5], "end": [n + 0.5]})).mark_rect(
-        color=TEAL, opacity=0.09).encode(x="start:Q", x2="end:Q")
+        color=TEAL, opacity=0.13).encode(x="start:Q", x2="end:Q")
     base = alt.Chart(data).encode(
         x=alt.X("position:Q", title="Position on the page (1 = top)",
                 scale=alt.Scale(domain=[0.5, 30.5], nice=False),
@@ -108,10 +114,10 @@ traits["label"] = traits["more"].map("{:.0f}% more likely to be booked".format)
 bars = alt.Chart(traits).encode(
     x=alt.X("more:Q", axis=None, scale=alt.Scale(domain=[0, traits["more"].max() * 1.75])),
     y=alt.Y("trait:N", sort="-x", title=None,
-            axis=alt.Axis(labelLimit=260, labelFontSize=15, labelColor=DARK,
+            axis=alt.Axis(labelLimit=260, labelFontSize=15, labelColor=TEXT,
                           ticks=False, domain=False, labelPadding=12)))
 st.altair_chart((bars.mark_bar(color=TEAL, height=30, cornerRadiusEnd=4)
-                 + bars.mark_text(align="left", dx=10, fontSize=15, color=DARK).encode(text="label"))
+                 + bars.mark_text(align="left", dx=10, fontSize=15, color=TEXT).encode(text="label"))
                 .properties(height=165).configure_view(strokeWidth=0))
 st.caption("From random-order searches, compared with other hotels in the same search. "
            "This shows what people prefer, not what causes a booking.")

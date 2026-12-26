@@ -5,7 +5,7 @@ Hotels at the top of a search page get more clicks. Is that because they're bett
 or because they're on top? I used 9.9 million hotel listings from Expedia searches
 to separate the two.
 
-**[View the live dashboard](YOUR-STREAMLIT-LINK)**
+**[View the live dashboard]([YOUR-STREAMLIT-LINK](https://expedia-hotel-ranking-urqyuqjs43r46jqmourq7z.streamlit.app/))**
 
 ## The answer
 

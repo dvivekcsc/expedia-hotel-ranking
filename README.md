@@ -1,4 +1,4 @@
-# expedia-hotel-ranking
+# Expedia Hotel Ranking
 # Are top hotels better, or just on top?
 
 Hotels at the top of a search page get more clicks. Is that because they're better,
